@@ -13,6 +13,8 @@ No. Nova is a personal learning project. It is not recommended for production us
 ## What features does Nova support?
 
 - Variables (`var`), functions (`func`), namespaces (`namespace`)
+- Constants (`const var`)
+- For-each iteration (`for n = list[$]`)
 - Classes, inheritance, access modifiers (`private` / `public`), `super`
 - Closures, anonymous functions, recursion
 - Arrays, Maps, Pairs

@@ -16,6 +16,24 @@ var list = [1, 2, 3];
 
 变量是动态类型，类型由值自动推断。
 
+## 常量
+
+用 `const var` 声明常量：
+
+```nova
+const var PI = 3.14159;
+const var MAX_SIZE = 100;
+const var APP_NAME = "Nova";
+```
+
+常量只能赋值一次。再次赋值会报错：
+
+```nova
+PI = 3.14;   // 运行时错误: Cannot assign to constant 'PI'
+```
+
+常量的作用域规则和 `var` 一样。
+
 ## 注释
 
 ```nova
@@ -84,6 +102,59 @@ for (var j = 0; j < 5; j = j + 1) {
 for (var k = 0; k < 10; k = k + 1) {
     if (k == 3) { continue; }
     if (k == 7) { break; }
+}
+```
+
+## For-Each
+
+遍历任何支持用 `$` 索引的表达式：
+
+```nova
+// 自动长度 —— 越界或 null 时停止
+for n = nums[$] {
+    println(String.of(n));
+}
+
+// 显式长度 —— 精确执行 size 次
+for n = nums[$], Array.size(nums) {
+    println(String.of(n));
+}
+```
+
+`$` 从 `0` 开始，每次迭代 `+1`。
+
+**自动 vs 显式长度：**
+
+| 模式 | 语法 | 停止条件 |
+|---|---|---|
+| 自动 | `for n = list[$]` | 索引越界，或值为 `null` |
+| 显式 | `for n = list[$], size` | 执行 `size` 次后 |
+
+显式长度下，`null` 元素被当作普通值：
+
+```nova
+var arr = [1, null, 3];
+for x = arr[$], Array.size(arr) {
+    println(String.of(x));   // 1, null, 3
+}
+```
+
+可以遍历任何提供 `get(i)` 方法的对象：
+
+```nova
+class Range {
+    private var start = 0;
+    public func Range(start) {
+        this.start = start;
+    }
+    public func get(i) {
+        return this.start + i;
+    }
+}
+
+var r = Range(5);
+for x = r.get($), 3 {
+    println(String.of(x));   // 5, 6, 7
 }
 ```
 

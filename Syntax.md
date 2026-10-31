@@ -16,16 +16,23 @@ var list = [1, 2, 3];
 
 Variables are dynamically typed. The type is inferred from the value.
 
-## Comments
+## Constants
+
+Declare a constant with `const var`:
 
 ```nova
-// Single-line comment
-
-/*
- * Multi-line comment
- */
+const var PI = 3.14159;
+const var MAX_SIZE = 100;
+const var APP_NAME = "Nova";
 ```
 
+A constant can only be assigned once. Trying to reassign it throws an error:
+
+```nova
+PI = 3.14;   // Runtime error: Cannot assign to constant 'PI'
+```
+
+Constants follow the same scoping rules as `var`.
 ## Arithmetic
 
 ```nova
@@ -84,6 +91,58 @@ for (var j = 0; j < 5; j = j + 1) {
 for (var k = 0; k < 10; k = k + 1) {
     if (k == 3) { continue; }
     if (k == 7) { break; }
+}
+```
+## For-Each
+
+Iterate over any expression that supports indexing with `$`:
+
+```nova
+// Automatic length — stops at out-of-bounds or null
+for n = nums[$] {
+    println(String.of(n));
+}
+
+// Explicit length — runs exactly `size` times
+for n = nums[$], Array.size(nums) {
+    println(String.of(n));
+}
+```
+
+`$` starts at `0` and increments by `1` on each iteration.
+
+**Automatic vs explicit length:**
+
+| Mode | Syntax | Stops when |
+|---|---|---|
+| Automatic | `for n = list[$]` | Index out of bounds, or value is `null` |
+| Explicit | `for n = list[$], size` | After `size` iterations |
+
+With explicit length, `null` elements are treated as regular values:
+
+```nova
+var arr = [1, null, 3];
+for x = arr[$], Array.size(arr) {
+    println(String.of(x));   // 1, null, 3
+}
+```
+
+You can iterate over any object that provides a `get(i)` method:
+
+```nova
+class Range {
+    private var start = 0;
+    public func Range(start) {
+        this.start = start;
+    }
+    public func get(i) {
+        return this.start + i;
+    }
+}
+
+var r = Range(5);
+for x = r.get($), 3 {
+    println(String.of(x));   // 5, 6, 7
 }
 ```
 

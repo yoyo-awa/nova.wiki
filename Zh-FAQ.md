@@ -13,14 +13,16 @@ Nova 是一门用 Kotlin 编写、运行在 JVM 上的小型动态编程语言�
 ## Nova 支持哪些特性？
 
 - 变量（`var`）、函数（`func`）、命名空间（`namespace`）
+- 常量（`const var`）
 - 类、继承、访问修饰符（`private` / `public`）、`super`
 - 闭包、匿名函数、递归
 - 数组、Map、Pair
+- For-each 迭代（`for n = list[$]`）
 - 异常处理（`try` / `catch`）
 - 字符串插值（`{{...}}`）
 - 管道（`|>`）
 - 控制台颜色（`Colors`、`colorize`）
-- GUI（基于Swing）
+- GUI（Swing）
 - 文件 I/O（回调式）
 - 命令行参数（`getArgs()`）
 
