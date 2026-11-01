@@ -17,7 +17,7 @@ java -version
 ### Option 1: Build from source
 
 ```bash
-git clone https://github.com/yoyo/nova.git
+git clone https://github.com/yoyo-awa/nova.git
 cd nova
 ./gradlew installDist
 ```

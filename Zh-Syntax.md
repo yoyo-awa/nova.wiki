@@ -225,7 +225,7 @@ arr[0]        // 1
 arr[0] = 100  // 赋值
 ```
 
-## Map
+## 字典
 
 ```nova
 var m = Map.of("name":"Nova", "age":3);
@@ -234,7 +234,7 @@ m["name"]         // "Nova"
 m["city"] = "Shanghai"
 ```
 
-## Pair
+## 键值对
 
 ```nova
 var p = ("name":"Nova");
@@ -330,6 +330,37 @@ var age = 3;
 ```
 
 `{{...}}` 里可以放任意表达式，包括嵌套的 `{{...}}`。
+
+## 方法调用
+
+把内置函数当作“值的方法”来调用。值作为第一个参数。
+
+```nova
+var s = "  hello  ";
+s.strip().upper()          // 等价于 String.upper(String.strip(s))
+
+var arr = [3, 1, 2];
+arr.push(4)                // 等价于 Array.push(arr, 4)
+arr.sort()                 // 等价于 Array.sort(arr)
+
+var m = Map.of("a":1);
+m.has("a")                 // 等价于 Map.has(m, "a")
+```
+
+方法调用可以链式：
+
+```nova
+"  nova  ".strip().upper().repeat(2)   // "NOVANOVA"
+```
+
+**支持的类型：** `String`、`Array`、`Map`。
+
+**不支持：** `Int` 和 `Double`。用 `Math.xxx()` 代替：
+
+```nova
+Math.sqrt(42)    // ✅
+42.sqrt()        // ❌ 运行时错误
+```
 
 ## 管道
 

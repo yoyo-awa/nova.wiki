@@ -318,6 +318,36 @@ var age = 3;
 ```
 
 Any expression can appear inside `{{...}}`, including nested `{{...}}`.
+## Method Calls
+
+Call a built-in function as a method on a value. The value becomes the first argument.
+
+```nova
+var s = "  hello  ";
+s.strip().upper()          // equivalent to String.upper(String.strip(s))
+
+var arr = [3, 1, 2];
+arr.push(4)                // equivalent to Array.push(arr, 4)
+arr.sort()                 // equivalent to Array.sort(arr)
+
+var m = Map.of("a":1);
+m.has("a")                 // equivalent to Map.has(m, "a")
+```
+
+Method calls can be chained:
+
+```nova
+"  nova  ".strip().upper().repeat(2)   // "NOVANOVA"
+```
+
+**Supported types:** `String`, `Array`, `Map`.
+
+**Not supported:** `Int` and `Double`. Use `Math.xxx()` instead:
+
+```nova
+Math.sqrt(42)    // ✅
+42.sqrt()        // ❌ runtime error
+```
 
 ## Pipelines
 
